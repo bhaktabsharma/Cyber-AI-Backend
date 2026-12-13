@@ -87,7 +87,7 @@ app.post("/api/ai", aiLimiter, async (req, res) => {
     }
 
     const messages = buildMessages({ app: appName, task, input });
-    const model = process.env.OPENROUTER_MODEL || "openrouter/free";
+    const model = process.env.OPENROUTER_MODEL || "google/gemma-4-26b-a4b-it:free";
     const maxTokens = Math.min(
       Math.max(Number(process.env.MAX_OUTPUT_TOKENS || 1800), 200),
       4000
@@ -115,6 +115,14 @@ app.post("/api/ai", aiLimiter, async (req, res) => {
 
     let { upstream, data } = await requestOpenRouter(model);
 
+    if ((!upstream.ok || !data?.choices?.[0]?.message?.content?.trim()) && model !== "openrouter/free") {
+      const fallback = await requestOpenRouter("openrouter/free");
+      if (fallback.upstream.ok && fallback.data?.choices?.[0]?.message?.content?.trim()) {
+        upstream = fallback.upstream;
+        data = fallback.data;
+      }
+    }
+
     if (!upstream.ok) {
       const message = data?.error?.message || "The AI provider request failed.";
       // Do not expose credentials or full upstream request details.
@@ -124,18 +132,7 @@ app.post("/api/ai", aiLimiter, async (req, res) => {
       });
     }
 
-    let content = data?.choices?.[0]?.message?.content?.trim();
-    // Reasoning models can exhaust max_tokens on internal thinking; fall back to openrouter/free if empty.
-    if (!content && model !== "openrouter/free") {
-      const fallback = await requestOpenRouter("openrouter/free");
-      if (fallback.upstream.ok) {
-        const fbContent = fallback.data?.choices?.[0]?.message?.content?.trim();
-        if (fbContent) {
-          data = fallback.data;
-          content = fbContent;
-        }
-      }
-    }
+    const content = data?.choices?.[0]?.message?.content?.trim();
 
     if (!content) {
       return res.status(502).json({ error: "The AI provider returned an empty response." });

@@ -10,7 +10,7 @@ services:
       - key: NODE_VERSION
         value: 20
       - key: OPENROUTER_MODEL
-        value: recursive/flint-v1.1:free
+        value: google/gemma-4-26b-a4b-it:free
       - key: MAX_OUTPUT_TOKENS
         value: 1800
       - key: ALLOWED_ORIGINS
