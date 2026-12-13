@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: cyber-ai-backend
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: OPENROUTER_MODEL
+        value: openrouter/free
+      - key: MAX_OUTPUT_TOKENS
+        value: 600
+      - key: ALLOWED_ORIGINS
+        value: https://bhaktabsharma.github.io
+      - key: OPENROUTER_API_KEY
+        sync: false
