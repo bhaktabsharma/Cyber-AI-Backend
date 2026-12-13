@@ -10,7 +10,7 @@ services:
       - key: NODE_VERSION
         value: 20
       - key: OPENROUTER_MODEL
-        value: openrouter/free
+        value: recursive/flint-v1.1:free
       - key: MAX_OUTPUT_TOKENS
         value: 600
       - key: ALLOWED_ORIGINS
