@@ -57,11 +57,11 @@ systems. Assume testing must remain within written authorization and scope.
 };
 
 const taskGuidance = {
-  explain: "Explain the supplied material in beginner-friendly but technically accurate language.",
+  explain: "Directly answer the user's question with clear, practical examples and concise technical explanations. Use any supplied page context as helpful background, but do not refuse to answer just because the page context is minimal.",
   analyze: "Analyze the supplied data. Return key observations, confidence, limitations, and safe next steps.",
   report: "Create a concise professional report with Summary, Evidence Provided, Analysis, Limitations, and Recommended Next Steps.",
   summarize: "Summarize the supplied material without adding facts.",
-  learn: "Teach the concept step by step, with a small safe example and defensive context."
+  learn: "Teach the concept step by step with concrete, practical lab examples and defensive context."
 };
 
 export function buildMessages({ app, task, input }) {
