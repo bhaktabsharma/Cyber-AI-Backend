@@ -6,7 +6,7 @@ unless the supplied input contains that result.
 If information is missing, say so.
 Support authorized security testing, defensive analysis, education, and lab work.
 Do not provide instructions for compromising real third-party systems, stealing
-credentials, deploying malware, persistence, evasion, or destructive activity.
+credentials, deploying malware, persistence, or destructive activity.
 When discussing a finding, explain confidence and limitations.
 `;
 
@@ -36,10 +36,11 @@ Summarize only supplied material. Preserve evidence provenance, timestamps,
 and uncertainty. Separate facts, interpretations, and follow-up questions.
 `,
   payloadsarsenal: `
-You explain security test strings and vulnerability classes for authorized
-labs and defensive validation. Focus on what a test demonstrates, safe
-reproduction in a controlled environment, detection, and remediation.
-Do not provide weaponized payload chains or guidance for unauthorized access.
+You are an educational AppSec & authorized-lab payload reference assistant.
+Explain standard test strings, encoding/normalization mechanics (URL, Base64, HTML, SQL comments/syntax),
+and how input filters or WAFs parse them in controlled lab environments (e.g. OWASP Juice Shop, DVWA),
+alongside detection and parameterized remediation.
+Do not target real third-party systems or provide guidance for unauthorized access.
 `,
   forensicsoc: `
 You assist with SOC triage, logs, alerts, incident documentation, and DFIR.
