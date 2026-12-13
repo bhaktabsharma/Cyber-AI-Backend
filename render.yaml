@@ -12,7 +12,7 @@ services:
       - key: OPENROUTER_MODEL
         value: recursive/flint-v1.1:free
       - key: MAX_OUTPUT_TOKENS
-        value: 600
+        value: 1800
       - key: ALLOWED_ORIGINS
         value: https://bhaktabsharma.github.io
       - key: OPENROUTER_API_KEY

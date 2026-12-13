@@ -89,27 +89,31 @@ app.post("/api/ai", aiLimiter, async (req, res) => {
     const messages = buildMessages({ app: appName, task, input });
     const model = process.env.OPENROUTER_MODEL || "openrouter/free";
     const maxTokens = Math.min(
-      Math.max(Number(process.env.MAX_OUTPUT_TOKENS || 600), 100),
-      1200
+      Math.max(Number(process.env.MAX_OUTPUT_TOKENS || 1800), 200),
+      4000
     );
 
-    const upstream = await fetch(OPENROUTER_URL, {
-      method: "POST",
-      headers: {
-        "Authorization": `Bearer ${process.env.OPENROUTER_API_KEY}`,
-        "Content-Type": "application/json",
-        "X-Title": "Cyber Intelligence AI Core"
-      },
-      body: JSON.stringify({
-        model,
-        messages,
-        max_tokens: maxTokens,
-        temperature: 0.3
-      }),
-      signal: AbortSignal.timeout(60000)
-    });
+    async function requestOpenRouter(targetModel) {
+      const upstream = await fetch(OPENROUTER_URL, {
+        method: "POST",
+        headers: {
+          "Authorization": `Bearer ${process.env.OPENROUTER_API_KEY}`,
+          "Content-Type": "application/json",
+          "X-Title": "Cyber Intelligence AI Core"
+        },
+        body: JSON.stringify({
+          model: targetModel,
+          messages,
+          max_tokens: maxTokens,
+          temperature: 0.3
+        }),
+        signal: AbortSignal.timeout(60000)
+      });
+      const data = await upstream.json().catch(() => ({}));
+      return { upstream, data };
+    }
 
-    const data = await upstream.json().catch(() => ({}));
+    let { upstream, data } = await requestOpenRouter(model);
 
     if (!upstream.ok) {
       const message = data?.error?.message || "The AI provider request failed.";
@@ -120,7 +124,19 @@ app.post("/api/ai", aiLimiter, async (req, res) => {
       });
     }
 
-    const content = data?.choices?.[0]?.message?.content;
+    let content = data?.choices?.[0]?.message?.content?.trim();
+    // Reasoning models can exhaust max_tokens on internal thinking; fall back to openrouter/free if empty.
+    if (!content && model !== "openrouter/free") {
+      const fallback = await requestOpenRouter("openrouter/free");
+      if (fallback.upstream.ok) {
+        const fbContent = fallback.data?.choices?.[0]?.message?.content?.trim();
+        if (fbContent) {
+          data = fallback.data;
+          content = fbContent;
+        }
+      }
+    }
+
     if (!content) {
       return res.status(502).json({ error: "The AI provider returned an empty response." });
     }
