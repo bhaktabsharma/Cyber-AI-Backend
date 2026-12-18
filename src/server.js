@@ -15,13 +15,14 @@ const allowedApps = new Set([
   "casefile",
   "payloadsarsenal",
   "forensicsoc",
-  "crawlspace"
+  "crawlspace",
+  "obsydra"
 ]);
 
 const allowedTasks = new Set(["explain", "analyze", "report", "summarize", "learn"]);
 
 const allowedOrigins = (process.env.ALLOWED_ORIGINS ||
-  "https://bhaktabsharma.github.io,http://localhost:5500,http://127.0.0.1:5500")
+  "https://bhaktabsharma.github.io,http://localhost:5500,http://127.0.0.1:5500,http://localhost:5173,http://127.0.0.1:5173")
   .split(",")
   .map(value => value.trim())
   .filter(Boolean);
