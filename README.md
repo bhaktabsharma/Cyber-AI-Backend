@@ -130,3 +130,20 @@ Success:
   "usage": {}
 }
 ```
+
+## Safeguards & Budgets
+
+- **Daily budgets:** Global (`GLOBAL_DAILY_REQUEST_LIMIT`, `GLOBAL_DAILY_TOKEN_LIMIT`) and per-client (`CLIENT_DAILY_REQUEST_LIMIT`) limits return `429` with `Retry-After`.
+- **Redaction:** Common secret/key patterns are redacted from `input` before forwarding, and upstream error messages are mapped to stable error codes without leaking provider internals.
+- **Readiness:** `GET /ready` checks configuration without calling OpenRouter.
+- **Tests:** `npm test` runs `node --test tests/*.test.js` with mocked `fetch`.
+
+### ☕ Support This Project
+
+If you find this project useful, consider supporting its development. Support is optional and helps maintain the project and create more free open-source cybersecurity and developer tools.
+
+[![Buy Me a Coffee](https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png)](https://www.buymeacoffee.com/bhaktabsharma)
+
+[Buy me a coffee](https://www.buymeacoffee.com/bhaktabsharma)
+
+[![GitHub Sponsors](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-EA4AAA?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/bhaktabsharma)
